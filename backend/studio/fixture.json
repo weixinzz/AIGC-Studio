@@ -1,0 +1,33 @@
+[
+  {
+    "key": "04",
+    "arms": [
+      "A",
+      "B",
+      "C"
+    ],
+    "slots": [
+      0,
+      0,
+      1000
+    ],
+    "missing": [
+      "C.face"
+    ]
+  },
+  {
+    "key": "08",
+    "arms": [
+      "A",
+      "B"
+    ],
+    "slots": [
+      0,
+      1000
+    ],
+    "missing": [
+      "B.full"
+    ],
+    "orphan": true
+  }
+]

@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Frame · 审核样式基准</title>
+<link rel="stylesheet" href="styles/index.css">
+<header class="bar"><h2>Frame</h2><span class="desktop muted">工作空间　 /　 Cake 13　 /　 成片审核</span><span class="push badge warn">样式样本 · 不入库</span></header>
+<main class="shell">
+<nav class="card stack rail" aria-label="镜头"><strong>第一册　03 / 06</strong><span class="badge">S48　已通过</span><span class="badge">S50　选 B</span><strong>S54　审核中</strong><small>S63　待定</small><small>S66　待定</small><small>S67　待定</small></nav>
+<section class="stack"><div class="row"><h1>S54　视角对比</h1><span class="badge">3 张候选</span><small class="push">角色 04 · V2</small></div>
+<div class="matrix" aria-label="候选对照"></div><small>姿势线稿示意 · 局部与人脸仅演示布局。窄屏可左右滑动对照。</small></section>
+<aside class="stack"><section class="card stack"><h2>审核意见</h2><strong id="selected">已选 B · 斜侧</strong><label>备注<textarea rows="4" placeholder="写下原因或调整建议"></textarea></label><small>整组通过无需指定单张。打回后单独决定是否补抽。</small></section>
+<section class="card stack"><strong>批次信息</strong><p>R-012　 /　 试样对比</p><p class="muted">同一姿势 · 三种视角</p><span class="badge warn">C 缺少人脸参考</span></section></aside></main>
+<footer class="bar actions"><button class="danger">打回</button><button>整组通过</button><button class="primary">确认选 B</button><small class="desktop" role="status">仅预览</small></footer>
+<script>
+const choices=['正面','斜侧','侧面'],letters='ABC'
+function pick(k){
+ document.querySelectorAll('.candidate button').forEach((b,j)=>b.setAttribute('aria-pressed',String(k===j)))
+ document.querySelector('#selected').textContent='已选 '+letters[k]+' · '+choices[k]
+ document.querySelector('.primary').textContent='确认选 '+letters[k]
+}
+for(const [j,angle] of ['front','diag','side'].entries()){
+ const src='../../ai-pose-gallery-zh/thumbs/upper80v2_P001_'+angle+'.jpg'
+ const img='<img src="'+src+'" alt="'+choices[j]+'姿势参考">'
+ const el=document.createElement('article')
+ el.className='card stack candidate'
+ el.innerHTML='<button>选 '+letters[j]+'　·　'+choices[j]+'</button>'+img+'<div class="crop">'+img+'<small>目标区</small></div><div class="crop face">'+(j===2?'暂无人脸图':img+'<small>人脸</small>')+'</div>'
+ el.querySelector('button').onclick=()=>pick(j)
+ document.querySelector('.matrix').append(el)
+}
+pick(1)
+document.querySelectorAll('footer button').forEach(b=>b.onclick=()=>document.querySelector('#selected').textContent='预览结果 · '+b.textContent)
+</script></html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="/assets/index.css">
+  <title>登录 · AIGC Studio</title>
+</head>
+<body>
+  <header class="bar crumb"><strong>AIGC Studio</strong><span class="badge push">回放</span></header>
+  <main class="content stack">
+    <form class="stack sheet card" method="post">
+      {% csrf_token %}
+      <h1>登录工作台</h1>
+      {% if form.errors %}<p role="alert">用户名或密码有误，请重试。</p>{% endif %}
+      <label class="stack">用户名 {{ form.username }}</label>
+      <label class="stack">密码 {{ form.password }}</label>
+      <button class="primary">登录</button>
+    </form>
+  </main>
+</body></html>

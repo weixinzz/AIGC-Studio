@@ -1,0 +1,14 @@
+:root{
+ --canvas:#f6f8f6;--paper:#fff;--ink:#212722;--muted:#59675f;--line:#dbe3dd;
+ --brand:#215b46;--hover:#164332;--tint:#e5f2e9;--focus:#157456;
+ --warn:#884b10;--warm:#fff1da;--danger:#a13229;--error:#ffede9;
+ --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;
+ --r:8px;--panel:12px;--sm:13px;--body:14px;--heading:18px;--title:26px;
+ --rail:196px;--details:280px;--control:40px;--touch:44px;
+ font:var(--body)/1.55 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--canvas)
+}
+:root{
+ --thumb1:#ebe7da;--thumb2:#e2ebe4;--thumb3:#f4dfd5;--thumb4:#e2e6ef;
+ --thumb5:#eadfe8;--thumb6:#eee6d4;--thumb7:#dce9e9;--thumb8:#e8e5df;
+ --veil:rgb(20 43 34 / 35%);--nav:202px
+}

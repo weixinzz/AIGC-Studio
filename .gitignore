@@ -1,0 +1,8 @@
+artifacts/
+.env
+.venv/
+node_modules/
+__pycache__/
+*.sqlite3
+*.db
+storage/
