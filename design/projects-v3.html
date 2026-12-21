@@ -1,0 +1,130 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>项目中心 · Frame</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f3;color:#20362f;font:14px/1.6 "Microsoft Yahei",sans-serif}header,main{padding:0 5vw}header,.row,form{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{height:68px;background:white;border-bottom:1px solid #dde5df}b{font-size:21px;color:#145744}small,.muted{color:#657970;font-size:13px}.push{margin-left:auto}main{max-width:1500px;margin:auto;padding-top:32px}h1{font-size:26px}button,input,select,textarea{font:inherit;border:1px solid #ccd9d1;border-radius:7px;padding:9px 14px;background:white;color:inherit}button{cursor:pointer;color:#14614c}button:hover{background:#e7f3eb}.primary{background:#15634d;color:white;border-color:transparent}.primary:hover{background:#104835}section,dialog{background:white;border:1px solid #dce5df;border-radius:12px}form{padding:20px}input[type=search]{width:min(310px,100%)}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:18px;border-top:1px solid #e5ebe6}th{background:#f8faf8;font-weight:400;color:#597064;padding-block:12px}td:first-child{font-weight:bold;font-size:16px}td small{display:block;font-weight:400}span{background:#e7f3eb;color:#23604b;border-radius:6px;padding:5px 9px}.wait{background:#fff2da;color:#865514}dialog{width:min(460px,94vw);padding:24px;color:inherit}dialog::backdrop{background:#102b2359}dialog form{padding:0}label,textarea,label input{width:100%;display:block}h2{margin:0 0 18px}footer{padding:18px 0}#detail{white-space:pre-line;line-height:2} @media(max-width:850px){thead{display:none}td{display:block;border:none;padding:5px 18px}tr{display:block;border-top:1px solid #dee6df;padding:12px 0}td[data-label]:before{content:attr(data-label);color:#64796f;margin-right:12px}main{padding-top:10px}form>*{flex:auto}}
+nav{display:flex;gap:22px;border-bottom:1px solid #d6e1da;margin:12px 0 24px}nav button{border:0;border-radius:0;background:none;color:#596a63;padding:10px 4px}nav button[aria-pressed=true]{border-bottom:3px solid #15634d;font-weight:bold;color:#15634d}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}.tile{padding:0;text-align:left;overflow:hidden;max-width:440px}.tile svg{display:block;width:100%}.tile strong{display:block;padding:14px 16px;font-size:16px}.tile small{display:block;padding:0 16px 14px}progress{accent-color:#15634d;width:100%;height:12px}article{padding:22px;background:white;border:1px solid #dce5df;border-radius:10px;margin-bottom:18px}article p{margin:6px 0} body{overflow-wrap:anywhere}input,textarea,select{min-width:0}dialog{max-height:92vh}dialog .row{margin:12px 0}dialog button{margin:3px}dialog label{margin:12px 0}dialog select{max-width:100%}#bodyPane article{max-width:100%}nav{gap:16px}button:focus-visible{outline:3px solid #71a88d} </style>
+<header><b>◩ Frame</b>　工作空间 <small class="push">V3 交互原型 · 示例数据</small></header>
+<main><div class="row"><h1>项目中心</h1><small id="count"></small><button class="primary push" onclick="createBox.showModal()">＋ 新建项目</button></div>
+<section><form onsubmit="return false" oninput="render()"><input type="search" id="query" placeholder="搜索项目名称、主题或角色"><select id="stage" aria-label="阶段"><option value="">全部阶段</option></select><label style="width:auto"><input style="width:auto;display:inline" type="checkbox" id="mine"> 待我处理</label><button type="button" class="push" onclick="clearFilters()">重置</button></form>
+<table><thead><tr><th>项目 / 角色</th><th>当前阶段</th><th>进度与待办</th><th>最近更新</th><th>下一步</th></tr></thead><tbody id="rows"></tbody></table></section>
+<footer class="muted">点击项目名称进入总览。示例操作仅在本页有效，刷新后恢复。</footer></main>
+<dialog id="createBox"><h2>新建项目</h2><form id="createForm"><label>本期主题<textarea required id="theme" rows="3" placeholder="例如：这期做健身房，先准备器械区和镜墙区的场景图。"></textarea></label><label>项目名称（可选，默认取主题前 24 字）<input id="titleInput" maxlength="40"></label><small>角色、分镜和模型路线可以稍后设置。</small><div class="row push"><button type="button" onclick="createBox.close()">取消</button><button class="primary">创建项目</button></div></form></dialog>
+<dialog id="info"><h2 id="heading"></h2><p id="detail"></p><p class="muted">原型只展示交接内容，不提交作业。</p><button onclick="info.close()">关闭</button></dialog>
+<script>
+const data=[
+['健身房的午后','角色 03、05','分镜审稿','30 镜 · 24 通过，4 待审，2 已改待复审','今天 14:20','继续审稿','打开 Storyboard，优先查看 2 条修改稿，再审其余 4 镜。',true],
+['雨天咖啡馆','待选角色','场景制作','已生成 8 张场景候选，待选用','今天 11:08','挑选场景','选择窗边和吧台的场景图，再确定出镜角色。',true],
+['海边晨跑','角色 02','待提交','18 镜已通过 · 计划试跑 5 镜','昨天 18:40','核对计划','核对角色、5 镜、每镜 4 张及预算。审核通过后仍需明确提交。',true],
+['旧城漫步','角色 01','生产中','已回收 42 / 60 张 · 6 张质检中','昨天 16:30','查看队列','查看作业执行、回传和质检状态。',false],
+['雪夜街景','角色 03','成片审核','12 组待选片 · 2 组达到重抽上限','12 月 18 日','审核成片','进入 QA，先处理达到重抽上限的两组。',true],
+['窗边肖像','角色 05','已归档','已选定 26 张成片','12 月 12 日','查看成片','查看成片和对应分镜，可作为后续创作参考。',false]]
+for(const s of ['主题策划',...new Set(data.map(d=>d[2]))])stage.add(new Option(s,s))
+function clearFilters(){query.value=stage.value='';mine.checked=false;render()}
+function render(){rows.replaceChildren();for(const d of data){if(![d[0],d[1],d[6]].join(' ').includes(query.value.trim())||stage.value&&stage.value!==d[2]||mine.checked&&!d[7])continue
+const r=rows.insertRow();function add(c,t,v){const e=document.createElement(t);e.textContent=v;c.append(e);return e}
+function show(next){if(next&&d===gym)return review();heading.textContent=d[0];detail.textContent=[d[1],d[2],d[3],(next?'下一步 · ':'')+d[6]].join('\n');info.showModal()}
+let c=r.insertCell();let a=add(c,'button',d[0]);a.style='border:none;padding:0;font-weight:bold;text-align:left';a.onclick=()=>showProject(d,show);add(c,'small',d[1]);add(r.insertCell(),'span',d[2]).className=d[7]?'wait':''
+for(let i of [3,4]){c=r.insertCell();c.dataset.label=i===3?'进度':'更新';c.textContent=d[i]}add(r.insertCell(),'button',d[5]).onclick=()=>show(true)}
+count.textContent=rows.rows.length+' 个项目';if(!rows.rows.length){const c=rows.insertRow().insertCell();c.colSpan=5;c.textContent='没有符合条件的项目，请调整筛选条件。'}}
+createForm.oninput=()=>{theme.setCustomValidity('');titleInput.setCustomValidity('')};createForm.onsubmit=e=>{e.preventDefault();let v=theme.value.trim();let name=titleInput.value.trim()||v.slice(0,24)
+theme.setCustomValidity(v?'':'请填写主题')
+titleInput.setCustomValidity(data.some(item=>item[0]===name)?'请输入未使用的项目名称。':'')
+if(!createForm.reportValidity())return;data.unshift([titleInput.value.trim()||v.slice(0,24),'待选角色','主题策划','主题已记录 · 待准备场景','刚刚','准备场景',v,true]);createBox.close();createForm.reset();clearFilters()};render()
+const listView=document.querySelector('main')
+const overview=document.createElement('main')
+overview.hidden=true;listView.after(overview)
+const gym=data[0]
+function showProject(d,action){
+listView.hidden=true;overview.hidden=false
+overview.innerHTML='<button id="back">← 项目中心</button><div class="row"><h1></h1><span></span><button class="primary push"></button></div><p></p><section><table><thead><tr><th>环节</th><th>本期配置与进度</th><th>操作</th></tr></thead><tbody></tbody></table></section><footer class="muted">示例数据 · 操作仅预览交接内容</footer>'
+const get=q=>overview.querySelector(q)
+get('h1').textContent=d[0];get('span').textContent=d[2];get('p').textContent=d[3]
+get('.primary').textContent=d[5];get('.primary').onclick=()=>action(true)
+get('#back').onclick=()=>{overview.hidden=true;listView.hidden=false;render()}
+{
+get('p').remove()
+get('section').outerHTML='<nav aria-label="项目内容"></nav><div id="bodyPane"></div>'
+const pane=get('#bodyPane')
+const shots=d===gym?['器械区','镜墙区','休息区','角色 03','角色 05']:['','','',...Array.from(d[1].matchAll(/[0-9]+/g),m=>'角色 '+m[0])]
+const art=[
+'<path d="M55 143V54H144V143M36 78H165M46 65V91M155 65V91M72 143V119H133V143M206 106H292M222 106V142M276 106V142" stroke="#354744" stroke-width="9" fill="none"/>',
+'<path d="M22 23H298V123H22Z" fill="#dae9e8" stroke="#7a9692" stroke-width="5"/><path d="M112 23V123M205 23V123M22 97H298" stroke="#819b97" stroke-width="4"/><path d="M43 88L87 41M229 88L273 41" stroke="white" stroke-width="9"/>',
+'<rect x="52" y="77" width="166" height="61" rx="14" fill="#718e7e"/><rect x="43" y="104" width="185" height="35" rx="10" fill="#47675d"/><path d="M268 140V65L245 41M268 86L290 49" stroke="#47675d" stroke-width="8"/><path d="M251 113H286L279 147H258Z" fill="#b97855"/>',
+'<path d="M91 177Q99 122 160 122T229 177" fill="#395c56"/><rect x="116" y="22" width="88" height="108" rx="42" fill="#463730"/><ellipse cx="160" cy="78" rx="33" ry="41" fill="#e6b497"/><path d="M123 77Q123 18 176 34L197 76L166 52Z" fill="#463730"/>',
+'<path d="M80 180Q93 116 160 116T240 180" fill="#545e75"/><ellipse cx="160" cy="74" rx="36" ry="45" fill="#ca9674"/><path d="M122 75Q105 12 170 25Q208 27 198 74L183 48L132 57Z" fill="#272e38"/>']
+function tab(n){
+get('nav').querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n))
+pane.replaceChildren()
+if(!n){
+pane.innerHTML='<article><strong>分镜审稿　24 / 30 已通过</strong><progress value="24" max="30"></progress><p>2 镜已修改，等你复审　·　4 镜待初审</p></article><section><table><tbody></tbody></table></section>'
+const card=pane.querySelector('article')
+if(d!==gym){card.replaceChildren();const text=document.createElement('strong');text.textContent=d[3];card.append(text);draw(parts);return}
+card.querySelector('strong').textContent='分镜审稿　'+approved()+' / 30 已通过'
+card.querySelector('progress').value=approved()
+card.querySelector('p').textContent=summary()
+draw(parts.slice(3));return}
+pane.innerHTML='<div class="tiles"></div>'
+shots.forEach((v,i)=>{if(!v||(i<3)!==(n===1))return
+let b=document.createElement('button');b.className='tile'
+b.innerHTML='<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="'+['#dedfd9','#b0c3c1','#e9dcc9','#dfd9ce','#ced9df'][i]+'"/>'+(i<3?'<path d="M0 123H320V180H0Z" fill="#0001"/>':'')+art[i]+'</svg><strong>'+v+'</strong><small>'+['已选用 · 14 镜引用','已选用 · 10 镜引用','已选用 · 6 镜引用','身份参考 · 共用 30 镜','身份参考 · 共用 30 镜'][i]+'</small>'
+b.onclick=()=>{heading.textContent=v;detail.textContent=i<3?'查看场景候选图、选用版本和关联分镜。':'查看身份参考图和逐镜例外配置。';info.showModal()};if(d!==gym)b.querySelector('small').textContent='本期角色'
+get('.tiles').append(b)})
+if(!get('.tiles').children.length) get('.tiles').textContent=n===1?'暂无场景样图。可先准备场景或引用已有素材。':'尚未选择角色。选定场景后可继续选角。'}
+;['总览','场景 '+shots.slice(0,3).filter(Boolean).length,'角色 '+shots.slice(3).length].forEach((v,i)=>{const b=document.createElement('button');b.textContent=v;b.onclick=()=>tab(i);get('nav').append(b)})
+var openOverview=tab
+}
+const parts=d===gym?[
+['场景','已选 3 处 · 器械区、镜墙区、休息区','管理场景','查看每个场景的候选图和选用记录。'],
+['角色','角色 03、05 · 共用一册分镜','查看角色','查看两位角色各自的身份参考图。'],
+['分镜审稿','24 镜通过 · 4 镜待审 · 2 镜已改待复审','查看反馈','打开 Storyboard，筛选 2 镜修改稿。'],
+['生产规则','默认路线 · Qwen Image 2.1','查看规则','核对通用规则和千问专属规则，按生产环节查看覆盖项。'],
+['生产计划',queued?'已模拟提交 · 仅本页有效':'尚未提交 · 审稿通过后仍需明确提交','预览计划','仅预览已通过的 24 镜，待选角色、张数和预算。'],
+['执行与成片',queued?'模拟排队 · 未调用算力':'尚无正式生图作业','','']]:
+[['角色',d[1],'',''],[d[2],d[3],d[5],d[6]]]
+function draw(items){for(const [name,value,label,hint] of items){const r=get('tbody').insertRow();r.insertCell().textContent=name;r.insertCell().textContent=value;const c=r.insertCell();if(label){const b=document.createElement('button');b.textContent=label;b.onclick=()=>{if(label==='预览计划')return plan();if(label==='查看规则')return rules();heading.textContent=label;detail.textContent=hint;info.showModal()};c.append(b)}}
+}openOverview(0);window.scrollTo(0,0)}
+const pending=['待复审','待复审','待初审','待初审','待初审','待初审']
+const notes=[],versions=[2,2,1,1,1,1]
+let queued=false
+const approved=()=>24+pending.filter(x=>x==='通过').length
+const remaining=()=>pending.findIndex(x=>!['通过','废弃'].includes(x))
+const summary=()=>['待复审','待初审','待修改','废弃'].map(x=>[x,pending.filter(v=>v===x).length]).filter(x=>x[1]).map(([x,n])=>n+' 镜'+x).join(' · ')||'全部已通过'
+const flow=document.createElement('dialog')
+document.body.append(flow)
+function panel(title,html,actions){
+ flow.innerHTML='<h2></h2>'+html+'<div class="row"></div>'
+ flow.querySelector('h2').textContent=title
+ for(const [text,fn] of Object.entries({...actions,'关闭':()=>flow.close()})){
+ const btn=document.createElement('button');btn.textContent=text;btn.onclick=fn
+ flow.lastElementChild.append(btn)}
+ if(!flow.open)flow.showModal()
+}
+function refresh(){
+ const done=remaining()<0
+ gym[2]=queued?'生产中':done?'待提交':'分镜审稿'
+ gym[3]=queued?'已模拟入队 · 未调用算力':approved()+' 镜通过 · '+summary()
+ gym[5]=queued?'查看队列':done?'核对计划':'继续审稿';gym[7]=!queued
+ render();if(!overview.hidden)showProject(gym,()=>review())
+}
+function review(){
+ if(queued)return panel('模拟队列','角色 03 · 已排队。本原型不调用执行引擎。',{})
+ const i=remaining()
+ if(i<0)return plan()
+ const title='分镜 0'+(25+i)+' · '+pending[i]+' · V'+versions[i]
+ const shot=['器械区 · 坐姿哑铃训练','镜墙区 · 侧身拉伸','休息区 · 拿水杯','器械区 · 调整座椅','镜墙区 · 站姿热身','休息区 · 擦汗'][i]
+ const html='<p>'+shot+'</p><p>参考来源 · '+(i%2?'白模骨架':'历史成片，仅引用姿势')+'</p><p>提示词预览 · '+shot+'，自然侧光，中景，'+(versions[i]>2||notes[i]?'按修改意见调整构图':'平视构图')+'</p><label>审核意见<textarea id="feedback" rows="2"></textarea></label>'
+ function change(v){pending[i]=v;refresh();review()}
+ panel(title,html,pending[i]==='待修改'?{'模拟 AI 回写修改稿':()=>{versions[i]++;change('待复审')}}:{
+ '通过':()=>change('通过'),'打回修改':()=>{const f=flow.querySelector('textarea');if(!f.value.trim()){f.placeholder='请填写修改意见';f.focus();return}notes[i]=f.value;change('待修改')},
+ '废弃':()=>panel('废弃共享分镜？','本次示例将对角色 03、05 同时停止该镜生产，保留历史记录。',{'确认废弃':()=>change('废弃'),'返回':review})})
+ flow.querySelector('textarea').value=notes[i]||''
+ flow.querySelector('textarea').readOnly=pending[i]==='待修改'
+}
+function plan(){
+ const n=approved()
+ panel('生产计划预览','<p>角色 03 · Qwen Image 2.1</p><p>'+n+' 镜通过 × 2 个种子 = 首轮 '+2*n+' 张</p><p>演示计划关闭自动重抽。仅模拟流程，不会调用 Colab。</p>'+(queued?'已模拟入队':remaining()>=0?'请先处理待审分镜。':'等待你确认提交。'),queued?{}:remaining()>=0?{'继续审稿':review}:{'确认模拟提交':()=>{queued=true;refresh();review()}})
+}
+function rules(){
+ panel('生产规则','<p>通用 · 每镜首轮 2 个种子，人工确认后执行</p><label>模型路线　<select><option>Qwen Image 2.1</option><option>其他路线（示例）</option></select></label><article>工作流 A · 使用本路线提示词规则及参考图映射</article><small>切换仅预览差异，不修改已审稿件。</small>',{})
+ const select=flow.querySelector('select');select.onchange=()=>flow.querySelector('article').textContent=select.selectedIndex?'保留分镜与素材。缺少该模型的提示词规则及输入映射，需配置后重新审稿。':'工作流 A · 使用本路线提示词规则及参考图映射'
+}
+</script></html>

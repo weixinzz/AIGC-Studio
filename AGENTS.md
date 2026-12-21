@@ -1,6 +1,6 @@
 # AIGC Studio · Agent 工作约定
 
-当前接续入口为 [新会话交接](docs/HANDOFF.md) 和 [统一工作台设计](docs/UNIFIED_STUDIO.md)。从 TASKS.md 顶部的未完成票开始。子代理仅在用户明确要求后启用。现有回放和离线项目在统一入口验收前保持兼容。
+当前接续入口为 [新会话交接](docs/HANDOFF.md) 和 [V3 产品设计](docs/PRODUCT_V3.md)。从 TASKS.md 顶部的未完成票开始。子代理仅在用户明确要求后启用。现有回放和离线项目在统一入口验收前保持兼容。
 
 从本目录启动编码工具。每票先读本文件和目标路径下的 AGENTS.md。若工具不自动加载，派单时显式传入。任务中用户最新明确要求优先。只在 aigc-studio 内工作。
 
@@ -22,3 +22,6 @@
 ## v1 开发入口
 P01–P08 视觉基准继续有效。U 阶段的信息架构、兼容路由及迁移顺序按 v2 设计执行。保留已经授权的 EasyTier 专用监听和来源限制，不新增网络暴露。
 以 design/index.html 和 design/baseline/P01 至 P08 为视觉基准。reference.html 仅保留为早期组件样本，不再决定导航、默认选择或文案。先读 TASKS.md，再读对应 docs 文件及子目录 AGENTS.md。涉及设计时必须读 design/页面契约.md。未指定的能力不随票扩展。自动加载规则不确定时，派单命令应显式指出上述路径。
+
+## V3 项目页面专项
+仅在明确指派 V3 项目中心或项目详情时，子代理与 CLI 必读 [交接要求](design/v3/README.md)，按 design/projects-v3.html 及 design/v3 下对应截图严格复现和逐项验收。此说明不派发任务，不替换其他页面基准。

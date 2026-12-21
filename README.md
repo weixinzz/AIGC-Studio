@@ -1,5 +1,11 @@
 # AIGC Studio · 离线准备与本机回放
 
+**V3 设计评审**　[产品与交互](docs/PRODUCT_V3.md) · [浏览 24 张截图](design/v3/README.md) · [下载离线原型](design/projects-v3-handoff.zip)
+
+![项目总览示例](design/v3/overview-1280.png)
+
+下方为现有运行版本和 V2 历史开发说明。
+
 开发接续请读 [新会话交接](docs/HANDOFF.md)、[统一工作台设计](docs/UNIFIED_STUDIO.md) 和 [进度](TASKS.md)。以下说明对应当前运行版本，U 阶段尚未上线。
 
 入口为 [生产准备](http://127.0.0.1:8390/#offline)。手机连接 EasyTier 后可打开 [生产准备手机版](http://10.144.0.12:8390/#offline)。建议从项目概况复制副本，再调整角色、绑定及规则。预览和冻结只生成数据，不提交执行。来源核验见 [离线验收](docs/OFFLINE.md)，批量接口见 [API](docs/API.md)。
