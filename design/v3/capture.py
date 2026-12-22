@@ -43,6 +43,7 @@ with sync_playwright() as w:
         for _ in range(4):
             click('通过')
         assert '58 张' in page.locator('dialog[open]').inner_text()
+        assert page.locator('dialog[open] .signal').inner_text()=='确认模拟提交'
         capture('plan')
         click('确认模拟提交')
         click('关闭')

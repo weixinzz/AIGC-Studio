@@ -1,5 +1,7 @@
 # AIGC Studio · 离线准备与本机回放
 
+V3 视觉已定版　[主题与组件规范](design/v3/THEME.md) · [查看组件全图](design/v3/components-1280.png) · [执行按钮 A 款](design/v3/buttons.png)。应用端迁移另行实施。
+
 **V3 设计评审**　[产品与交互](docs/PRODUCT_V3.md) · [浏览 24 张截图](design/v3/README.md) · [下载离线原型](design/projects-v3-handoff.zip)
 
 ![项目总览示例](design/v3/overview-1280.png)

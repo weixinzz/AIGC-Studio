@@ -1,8 +1,76 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>项目中心 · Frame</title>
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>项目中心 · AIGC Studio</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f3f6f3;color:#20362f;font:14px/1.6 "Microsoft Yahei",sans-serif}header,main{padding:0 5vw}header,.row,form{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{height:68px;background:white;border-bottom:1px solid #dde5df}b{font-size:21px;color:#145744}small,.muted{color:#657970;font-size:13px}.push{margin-left:auto}main{max-width:1500px;margin:auto;padding-top:32px}h1{font-size:26px}button,input,select,textarea{font:inherit;border:1px solid #ccd9d1;border-radius:7px;padding:9px 14px;background:white;color:inherit}button{cursor:pointer;color:#14614c}button:hover{background:#e7f3eb}.primary{background:#15634d;color:white;border-color:transparent}.primary:hover{background:#104835}section,dialog{background:white;border:1px solid #dce5df;border-radius:12px}form{padding:20px}input[type=search]{width:min(310px,100%)}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:18px;border-top:1px solid #e5ebe6}th{background:#f8faf8;font-weight:400;color:#597064;padding-block:12px}td:first-child{font-weight:bold;font-size:16px}td small{display:block;font-weight:400}span{background:#e7f3eb;color:#23604b;border-radius:6px;padding:5px 9px}.wait{background:#fff2da;color:#865514}dialog{width:min(460px,94vw);padding:24px;color:inherit}dialog::backdrop{background:#102b2359}dialog form{padding:0}label,textarea,label input{width:100%;display:block}h2{margin:0 0 18px}footer{padding:18px 0}#detail{white-space:pre-line;line-height:2} @media(max-width:850px){thead{display:none}td{display:block;border:none;padding:5px 18px}tr{display:block;border-top:1px solid #dee6df;padding:12px 0}td[data-label]:before{content:attr(data-label);color:#64796f;margin-right:12px}main{padding-top:10px}form>*{flex:auto}}
-nav{display:flex;gap:22px;border-bottom:1px solid #d6e1da;margin:12px 0 24px}nav button{border:0;border-radius:0;background:none;color:#596a63;padding:10px 4px}nav button[aria-pressed=true]{border-bottom:3px solid #15634d;font-weight:bold;color:#15634d}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}.tile{padding:0;text-align:left;overflow:hidden;max-width:440px}.tile svg{display:block;width:100%}.tile strong{display:block;padding:14px 16px;font-size:16px}.tile small{display:block;padding:0 16px 14px}progress{accent-color:#15634d;width:100%;height:12px}article{padding:22px;background:white;border:1px solid #dce5df;border-radius:10px;margin-bottom:18px}article p{margin:6px 0} body{overflow-wrap:anywhere}input,textarea,select{min-width:0}dialog{max-height:92vh}dialog .row{margin:12px 0}dialog button{margin:3px}dialog label{margin:12px 0}dialog select{max-width:100%}#bodyPane article{max-width:100%}nav{gap:16px}button:focus-visible{outline:3px solid #71a88d} </style>
-<header><b>◩ Frame</b>　工作空间 <small class="push">V3 交互原型 · 示例数据</small></header>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f3;color:#20362f;font:14px/1.6 "Segoe UI","Microsoft Yahei",sans-serif}header,main{padding:0 5vw}header,.row,form{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{height:68px;background:white;border-bottom:1px solid #dde5df}b{font-size:21px;color:#145744}small,.muted{color:#657970;font-size:13px}.push{margin-left:auto}main{max-width:1500px;margin:auto;padding-top:32px}h1{font-size:26px}button,input,select,textarea{font:inherit;border:1px solid #ccd9d1;border-radius:7px;padding:9px 14px;background:white;color:inherit}button{cursor:pointer;color:#14614c}button:hover{background:#e7f3eb}.primary{background:#15634d;color:white;border-color:transparent}.primary:hover{background:#104835}section,dialog{background:white;border:1px solid #dce5df;border-radius:12px}form{padding:20px}input[type=search]{width:min(310px,100%)}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:18px;border-top:1px solid #e5ebe6}th{background:#f8faf8;font-weight:400;color:#597064;padding-block:12px}td:first-child{font-weight:bold;font-size:16px}td small{display:block;font-weight:400}span{background:#e7f3eb;color:#23604b;border-radius:6px;padding:5px 9px}.wait{background:#fff2da;color:#865514}dialog{width:min(460px,94vw);padding:24px;color:inherit}dialog::backdrop{background:#102b2359}dialog form{padding:0}label,textarea,label input{width:100%;display:block}h2{margin:0 0 18px}footer{padding:18px 0}#detail{white-space:pre-line;line-height:2} @media(max-width:850px){thead{display:none}td{display:block;border:none;padding:5px 18px}tr{display:block;border-top:1px solid #dee6df;padding:12px 0}td[data-label]:before{content:attr(data-label);color:#64796f;margin-right:12px}main{padding-top:10px}form>*{flex:auto}}
+nav{display:flex;gap:22px;border-bottom:1px solid #d6e1da;margin:12px 0 24px}nav button{border:0;border-radius:0;background:none;color:#596a63;padding:10px 4px}nav button[aria-pressed=true]{border-bottom:3px solid #15634d;font-weight:bold;color:#15634d}.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}.tile{padding:0;text-align:left;overflow:hidden;max-width:440px}.tile svg{display:block;width:100%}.tile strong{display:block;padding:14px 16px;font-size:16px}.tile small{display:block;padding:0 16px 14px}progress{accent-color:#15634d;width:100%;height:12px}article{padding:22px;background:white;border:1px solid #dce5df;border-radius:10px;margin-bottom:18px}article p{margin:6px 0} body{overflow-wrap:anywhere}input,textarea,select{min-width:0}dialog{max-height:92vh}dialog .row{margin:12px 0}dialog button{margin:3px}dialog label{margin:12px 0}dialog select{max-width:100%}#bodyPane article{max-width:100%}nav{gap:16px}button:focus-visible{outline:3px solid #71a88d} :root{--ink:#222536;--line:#dfe2ea;--muted:#62697a;--accent:#5935aa;--lime:#adff54;color-scheme:light}
+body{background:#f4f5f8;color:var(--ink)}
+header{height:66px;background:#422681;color:white;position:relative;gap:10px}
+header b{color:white;font:900 italic 25px Arial;letter-spacing:-1px}
+header small{color:#eee9ff}
+header small:before{content:"";display:inline-block;width:7px;height:7px;background:var(--lime);margin:0 9px 2px 0}
+small,.muted,td[data-label]:before{color:var(--muted)}
+section,dialog,article,.tile{background:white;border-color:var(--line);border-radius:10px}
+section{overflow:hidden}
+th,td,tr,nav{border-color:var(--line)}
+th{background:#f8f9fb;color:#52596a;font-size:13px;font-weight:500}
+tbody tr:hover{background:#faf9ff}
+button,input,textarea,select{color:var(--ink);border-color:#cfd3df;border-radius:6px;min-width:0}
+button:hover{background:#f5f2ff;color:var(--accent);border-color:#baa6ed}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #7352c1;outline-offset:2px}
+.primary{background:var(--accent);color:white;border-color:var(--accent)}
+.primary:hover{background:#412381;color:white}
+td:first-child button:hover{background:none;color:var(--accent)}
+td:last-child button{background:#fff;color:#52349a;border-color:#dcd5ed}
+td:last-child button:hover{background:#f4f1fc}
+span,span.wait{background:#edf1fc;color:#344f90;font-size:13px}
+span:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin:0 7px 2px 0}
+span[data-state="生产中"]{background:#e3f5ee;color:#14634a}
+span[data-state="已归档"]{background:#eef0f4;color:#515967}
+span[data-state="待提交"],span[data-state$="审核"],span[data-state="分镜审稿"]{background:#fff1dc;color:#884809}
+nav button{color:var(--muted)}
+nav button[aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+progress,input[type=checkbox]{accent-color:var(--accent)}
+dialog::backdrop{background:#15172d66}
+dialog{overflow-wrap:anywhere}
+@media(max-width:850px){header{gap:6px}header small{font-size:11px}header b{font-size:21px}h1{font-size:22px}header:after{width:103px}main{padding-top:14px}}
+header:before,header:after{display:none}
+header{background:#422681;gap:24px;border-bottom:3px solid #734ac4}
+#brand{width:175px;display:flex}#brand svg{width:100%}
+header strong{font-weight:500;border-left:1px solid #866bbc;padding-left:24px}
+button{font-weight:500;border-radius:4px;color:#4e318d;border-color:#d2c7ec;background:#faf8ff}
+button:hover,td:last-child button:hover{background:#ece6ff;border-color:#7950c7;color:#3f217f}
+button:active{transform:translateY(1px)}
+td:first-child button{background:transparent;color:#212039}
+td:last-child button{background:#f4f0ff;color:#4b278e;border-color:#dbd0f8;padding:7px 13px}
+td:last-child button:after{content:"";display:inline-block;width:5px;height:5px;border:solid currentColor;border-width:1px 1px 0 0;transform:rotate(45deg);vertical-align:2px;font-weight:bold;margin-left:6px}
+.primary,button[data-action="通过"],button[data-action="创建项目"]{background:#5832ae;color:white;border:none;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%);padding:10px 18px;font-weight:600}
+.primary:before,button[data-action="通过"]:before{content:"";display:inline-block;height:12px;width:3px;background:#b5ff52;box-shadow:5px 0 #b5ff52;transform:skew(-19deg);margin-right:15px;vertical-align:-1px}
+button[data-action*="废弃"]{background:#fff3f1;border-color:#f1cbc6;color:#a63626}
+button[data-action="打回修改"]{background:#fff6e8;color:#935100;border-color:#ecc697}
+nav button{background:transparent}
+nav button[aria-pressed=true]{border-radius:0}
+span,span.wait{background:#eee9ff;color:#5731a7;border-radius:3px;padding:5px 11px;clip-path:polygon(0 0,100% 0,100% calc(100% - 5px),calc(100% - 5px) 100%,0 100%)}
+span:before{border-radius:0;transform:skew(-18deg);width:4px;height:9px;margin-right:8px;margin-bottom:0}
+span[data-state="生产中"]{background:#e5fbc7;color:#356215}
+span[data-state="生产中"]:before{background:#5b9718}
+span[data-state="待提交"]{background:#fff0db;color:#964703}
+span[data-state$="审核"],span[data-state="分镜审稿"]{background:#ede5ff;color:#5830a8}
+span[data-state="场景制作"]{background:#e5efff;color:#344c92}
+.tile{background:white}
+
+:root{--clip:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)}
+@media(max-width:650px){header strong{display:none}header{gap:6px}#brand{width:145px}main>.row{gap:6px}}
+button.signal{--base:#312052;--edge:#312052;--hover:#462c74;--symbol:#b5ff52;background:var(--base);color:white;border:1px solid var(--edge);font-weight:600;clip-path:var(--clip);padding:8px 16px;display:inline-flex;align-items:center;gap:9px}
+button.signal:before{content:"";width:10px;height:12px;background:var(--symbol);clip-path:polygon(0 0,100% 50%,0 100%)}
+button.signal:hover:not(:disabled){background:var(--hover);border-color:var(--edge)}
+button.signal:active:not(:disabled){filter:brightness(.95)}
+button.signal:focus-visible{box-shadow:inset 0 0 0 2px #a18bd4}
+button.signal:disabled{background:#f0f1f5;color:#687084;border-color:#dfe2ea;--symbol:#82889b}
+@media(pointer:coarse){button,input:not([type=checkbox],[type=radio],[type=range]),select{min-height:44px}}
+</style>
+<header><div id="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 64" aria-label="AIGC Studio" role="img"><g transform="translate(14 10) skewX(-14)" fill="#fff">
+<path fill-rule="evenodd" d="M0 44V11L11 0H114L106 10H81L76 15V29L81 34H96V27H85V18H109V44H48V10H42V44H30V31H12V44ZM12 22H30V10H17L12 15ZM60 10V34H65V10Z"/>
+<path fill="#b5ff52" d="M108 18V10H104L112 0H153L145 10H124L119 15V29L124 34H153L145 44H103L108 37Z"/>
+<path fill="#b5ff52" d="M48 0H60L56 10H44Z"/></g><text x="172" y="44" font-family="Arial,sans-serif" font-size="31" fill="white" letter-spacing="-1">Studio</text></svg></div><strong>工作空间</strong><small class="push">设计预览　/　示例数据</small></header>
 <main><div class="row"><h1>项目中心</h1><small id="count"></small><button class="primary push" onclick="createBox.showModal()">＋ 新建项目</button></div>
 <section><form onsubmit="return false" oninput="render()"><input type="search" id="query" placeholder="搜索项目名称、主题或角色"><select id="stage" aria-label="阶段"><option value="">全部阶段</option></select><label style="width:auto"><input style="width:auto;display:inline" type="checkbox" id="mine"> 待我处理</label><button type="button" class="push" onclick="clearFilters()">重置</button></form>
 <table><thead><tr><th>项目 / 角色</th><th>当前阶段</th><th>进度与待办</th><th>最近更新</th><th>下一步</th></tr></thead><tbody id="rows"></tbody></table></section>
@@ -94,7 +162,7 @@ function panel(title,html,actions){
  flow.innerHTML='<h2></h2>'+html+'<div class="row"></div>'
  flow.querySelector('h2').textContent=title
  for(const [text,fn] of Object.entries({...actions,'关闭':()=>flow.close()})){
- const btn=document.createElement('button');btn.textContent=text;btn.onclick=fn
+ const btn=document.createElement('button');btn.textContent=text;if(text==="确认模拟提交")btn.className="signal";btn.onclick=fn
  flow.lastElementChild.append(btn)}
  if(!flow.open)flow.showModal()
 }
@@ -127,4 +195,9 @@ function rules(){
  panel('生产规则','<p>通用 · 每镜首轮 2 个种子，人工确认后执行</p><label>模型路线　<select><option>Qwen Image 2.1</option><option>其他路线（示例）</option></select></label><article>工作流 A · 使用本路线提示词规则及参考图映射</article><small>切换仅预览差异，不修改已审稿件。</small>',{})
  const select=flow.querySelector('select');select.onchange=()=>flow.querySelector('article').textContent=select.selectedIndex?'保留分镜与素材。缺少该模型的提示词规则及输入映射，需配置后重新审稿。':'工作流 A · 使用本路线提示词规则及参考图映射'
 }
+function markStates(){document.querySelectorAll('span').forEach(x=>x.dataset.state=x.textContent)}
+new MutationObserver(markStates).observe(document.body,{subtree:true,childList:true})
+markStates()
+function controls(){document.querySelectorAll('dialog button').forEach(b=>b.dataset.action=b.textContent)}
+new MutationObserver(controls).observe(document.body,{subtree:true,childList:true});controls()
 </script></html>

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AIGC Studio · 主题与组件预览</title>
+<style>
+*{box-sizing:border-box}
+:root{--purple:#5832ae;--ink:#222536;--line:#dfe2ea;--gray:#62697a;--lime:#b5ff52;--panel:#f4f5f8;--clip:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%);accent-color:var(--purple);scroll-padding-top:90px}
+body{margin:0;background:var(--panel);color:var(--ink);font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}
+header{background:#422681;border-bottom:3px solid #734ac4;color:white;position:sticky;top:0;z-index:3}
+.bar,.layout{max-width:1400px;margin:auto;padding:0 4%}
+.bar,.row,.spread,.tabs,.pager,.seg{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar{height:66px;gap:26px}.bar svg{width:171px}.bar strong{border-left:1px solid #9178c3;padding-left:24px;font-weight:500}.bar small{margin-left:auto;color:#f2edff}.bar small:before{content:"";display:inline-block;background:var(--lime);width:7px;height:7px;margin:0 9px 1px 0}
+.layout{display:grid;grid-template-columns:170px minmax(0,1fr);gap:3.5%;padding-top:32px;padding-bottom:60px}
+aside{position:sticky;top:99px;align-self:start}aside a{display:block;padding:10px;color:#53586e;text-decoration:none;border-left:3px solid transparent}aside a:hover,aside a.active{background:#eae6f6;color:#49238d;border-color:var(--purple);font-weight:600}
+aside small{padding:10px;display:block}aside b,.num{font:600 12px Consolas,monospace;letter-spacing:1px;color:#805dc5;margin-right:10px}
+main{min-width:0}.spread{justify-content:space-between}h1,h2,h3,p{margin:0}h1{font-size:26px}h2{font-size:18px;margin-bottom:18px}h3{font-size:14px;margin-bottom:10px}p,small{color:var(--gray)}small{font-size:13px}
+section{margin-top:22px;background:white;border:1px solid var(--line);border-radius:10px;padding:24px}
+section>.row+.row,.stack>*+*{margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px}
+.wide{grid-column:1/-1}
+hr{border:0;border-top:1px solid #ebedf2;margin:20px 0}
+button,input,select,textarea{font:inherit;max-width:100%;border-radius:5px;padding:8px 13px;border:1px solid #cfd3df;background:white;color:var(--ink)}
+button{cursor:pointer;font-weight:500;color:#502b98;border-color:#d7cdef;background:#f6f3ff;transition:background .12s}
+button:hover:not(:disabled),.chosen{background:#ebe4ff;border-color:#9170d6}button:active:not(:disabled){transform:translateY(1px)}
+:focus-visible{outline:3px solid #9574e1;outline-offset:2px}
+button.primary{background:var(--purple);color:white;border:0;padding:9px 18px;font-weight:600;clip-path:var(--clip)}
+.primary:before{content:"";display:inline-block;height:11px;width:3px;box-shadow:5px 0 var(--lime);background:var(--lime);transform:skew(-20deg);margin-right:14px;vertical-align:-1px}
+button.primary:hover:not(:disabled),button.primary:focus-visible{background:#40217e;box-shadow:inset 0 0 0 2px #9479ed}
+button.plain{background:white;border-color:#d6d9e2;color:#42495c}button.link{background:none;border-color:transparent;padding:5px;color:#5932aa}button.danger{color:#ae352f;background:#fff2ef;border-color:#efcac4}button.caution{color:#914908;background:#fff6e8;border-color:#f0ce99}button.danger:hover:not(:disabled){background:#ffe2db;border-color:#d65e51}button.caution:hover:not(:disabled){background:#ffedcf;border-color:#d39744}
+button:disabled,input:disabled{cursor:not-allowed;color:#82889b;background:#f0f1f5;border-color:#e4e6ed}
+.tag{font-size:13px;background:#eee9ff;color:#5731a7;border-radius:3px;clip-path:var(--clip);padding:4px 11px;display:inline-block;white-space:nowrap}
+.tag:before{content:"";display:inline-block;transform:skew(-18deg);width:4px;height:9px;background:currentColor;margin-right:7px}
+.neutral{color:#555f74;background:#eef0f4}.blue{color:#35579a;background:#e7efff}.green{color:#356215;background:#e5fbc7}.orange{color:#914908;background:#fff0db}.red{color:#aa3731;background:#ffebe8}
+.palette{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}.palette button{padding:0;text-align:left;background:transparent;border:none;color:var(--ink)}.palette i{display:block;height:45px;border-radius:5px;margin-bottom:7px;border:1px solid #15112d10}.palette small{display:block;font:12px/1.7 Consolas,monospace}
+label.field{display:block;font-weight:600}.field :is(input,select,textarea){display:block;width:100%;font-weight:400;margin-top:6px}textarea{resize:vertical}input[type=checkbox],input[type=radio]{width:16px;height:16px;vertical-align:-3px;margin:0 6px 0 0}
+input[role=switch]{appearance:none;border-radius:30px;height:21px;width:37px;padding:2px;background:#9095a4;border:0;vertical-align:-5px;cursor:pointer}input[role=switch]:before{content:"";display:block;width:17px;height:17px;background:white;border-radius:50%}input[role=switch]:checked{background:var(--purple)}input[role=switch]:checked:before{margin-left:auto}
+input[aria-invalid=true]{border-color:#cc4136}.error{color:#b4332c;font-weight:400}
+.tabs{gap:20px;border-bottom:1px solid var(--line);margin-bottom:16px}.tabs button{padding:6px 1px 10px;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:#56596b}.tabs [aria-pressed=true]{border-color:var(--purple);color:var(--purple);font-weight:bold}
+table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:13px 10px;border-bottom:1px solid var(--line)}th{background:#f6f7fb;font-size:13px;color:#555d70;font-weight:500}td small{display:block}td button,.pager button{padding:5px 10px}tbody tr:hover{background:#faf9ff}.pager{justify-content:flex-end;margin-top:15px}.pager small{margin-right:auto}.pager [aria-current]{background:var(--purple);color:white}
+progress{height:7px;width:100%;border:0;appearance:none;display:block;margin:8px 0}progress::-webkit-progress-bar{background:#e9e7f1;border-radius:6px}progress::-webkit-progress-value{background:#7147c4;border-radius:6px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.pic{position:relative;background:white;border:1px solid var(--line);border-radius:8px;overflow:hidden}.pic svg,.big svg{display:block;width:100%;height:auto}.pic button{background:white;text-align:left;padding:0;display:block;width:100%;border:0;border-radius:0}.pic button:hover:not(:disabled){background:#faf9ff}.pic label{display:block;padding:11px;cursor:pointer}.pic:has(:checked){outline:2px solid var(--purple)}.pic:has(:checked):after{content:"已选";position:absolute;top:9px;right:8px;background:#48267f;color:white;padding:3px 8px;border-radius:4px;font-size:12px;pointer-events:none}
+.callout{padding:12px 15px;border-radius:5px;border-left:3px solid currentColor}.spin{display:inline-block;border:2px solid #c9bfdf;border-top-color:#5731a7;width:15px;height:15px;border-radius:50%;animation:spin 1s linear infinite;vertical-align:-2px;margin-right:6px}@keyframes spin{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){.spin{animation:none}}
+.empty{padding:22px 12px;text-align:center;border:1px dashed #c7cbda;border-radius:7px}.empty p{margin:5px 0 12px}
+dialog{border:1px solid var(--line);border-radius:10px;width:min(460px,94vw);color:inherit;padding:24px}dialog::backdrop{background:#12102666}dialog.drawer{margin:0 0 0 auto;max-height:none;height:100dvh;border-radius:0}dialog.big{width:min(850px,94vw)}dialog .row{margin-top:20px;justify-content:flex-end}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);padding:10px 20px;background:#282038;color:white;border-radius:6px;z-index:9;max-width:92vw;width:max-content}
+@media(max-width:960px){.layout{display:block;padding-top:16px}aside{position:static;display:flex;flex-wrap:wrap;margin-bottom:20px;gap:4px}aside small,aside b{display:none}aside a{border:0;border-radius:4px;padding:5px 9px}section{padding:18px}}
+@media(max-width:690px){.bar{gap:8px;height:56px}.bar svg{width:145px}.bar strong{display:none}.grid,.cards{grid-template-columns:1fr}.palette{grid-template-columns:repeat(3,1fr)}h1{font-size:23px}.tabs{gap:12px}thead{display:none}tr{display:grid;grid-template-columns:1fr auto;gap:10px;border-bottom:1px solid var(--line);padding:14px 0}td{border:none;padding:0}td:nth-child(even){text-align:right}.row{gap:8px}.pager{gap:5px}.pager button{padding:5px 8px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pic label{padding:9px 6px;font-size:13px}section{padding:15px}input[type=search]{width:100%}}
+button.signal{--base:#312052;--edge:#312052;--hover:#462c74;--symbol:#b5ff52;background:var(--base);color:white;border:1px solid var(--edge);font-weight:600;clip-path:var(--clip);padding:8px 16px;display:inline-flex;align-items:center;gap:9px}
+button.signal:before{content:"";width:10px;height:12px;background:var(--symbol);clip-path:polygon(0 0,100% 50%,0 100%)}
+button.signal:hover:not(:disabled){background:var(--hover);border-color:var(--edge)}
+button.signal:active:not(:disabled){filter:brightness(.95)}
+button.signal:focus-visible{box-shadow:inset 0 0 0 2px #a18bd4}
+button.signal:disabled{background:#f0f1f5;color:#687084;border-color:#dfe2ea;--symbol:#82889b}
+@media(pointer:coarse){button,input:not([type=checkbox],[type=radio],[type=range]),select{min-height:44px}}
+</style>
+<header><div class="bar"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 64" aria-label="AIGC Studio" role="img"><g transform="translate(14 10) skewX(-14)" fill="#fff">
+<path fill-rule="evenodd" d="M0 44V11L11 0H114L106 10H81L76 15V29L81 34H96V27H85V18H109V44H48V10H42V44H30V31H12V44ZM12 22H30V10H17L12 15ZM60 10V34H65V10Z"/>
+<path fill="#b5ff52" d="M108 18V10H104L112 0H153L145 10H124L119 15V29L124 34H153L145 44H103L108 37Z"/>
+<path fill="#b5ff52" d="M48 0H60L56 10H44Z"/></g><text x="172" y="44" font-family="Arial,sans-serif" font-size="31" fill="white" letter-spacing="-1">Studio</text></svg><strong>界面组件</strong><small>设计预览　/　示例数据</small></div></header>
+<div class="layout"><aside><small>组件目录</small></aside><main>
+<h1>主题与组件规范</h1><p>V3 · AIGC Studio　交互仅使用本地示例数据。</p>
+<section id="actions"><h2>按钮与状态</h2>
+<div class="row"><button class="primary" onclick="newProject()">新建项目</button><button class="signal" onclick="trial()">开始试跑</button><button onclick="preview()">预览计划</button><button class="plain" onclick="toast('已取消示例操作')">取消</button><button class="link" onclick="drawer()">查看规则 ↗</button><button disabled>不可用</button><button disabled><i class="spin"></i>生成中</button></div>
+<div class="row"><button class="primary" onclick="decide('通过')">审核通过</button><button class="caution" onclick="revise()">打回修改</button><button onclick="retry()">重新抽取</button><button class="danger" onclick="dropShot()">废弃分镜</button></div>
+<hr><h3>状态标签</h3><div class="row"><span class="tag neutral">草稿</span><span class="tag blue">场景制作</span><span class="tag">分镜审稿</span><span class="tag orange">待提交</span><span class="tag green">生产中</span><span class="tag red">执行失败</span><span class="tag green">已通过</span><span class="tag neutral">已归档</span></div></section>
+<section id="base"><h2>色彩与文字</h2><div class="palette"></div><hr><div class="spread"><div><h1>健身房的午后</h1><p>项目标题 · 26 px</p></div><div><strong style="font-size:18px">分镜审核</strong><p>区块标题 · 18 px</p></div><div>镜墙区 · 侧身拉伸<br><small>正文 14 px　辅助文字 13 px</small></div></div></section>
+<section id="fields"><h2>表单与选择</h2><div class="grid">
+<label class="field">项目名称<input value="健身房的午后"></label>
+<label class="field">模型路线<select><option>Qwen Image 2.1</option><option>其他模型（示例）</option></select></label>
+<label class="field">每镜种子数量<input type="number" min="1" max="8" value="2"></label>
+<label class="field">生产日期<input type="date" value="2026-12-21"></label>
+<label class="field">工作流版本<input disabled value="模板 A · V3"></label>
+<label class="field">重抽次数上限<input type="number" min="0" max="5" value="7" aria-invalid="true" oninput="this.setAttribute('aria-invalid',!this.checkValidity());this.nextElementSibling.hidden=this.checkValidity()" required><small class="error">请输入 0 到 5 之间的整数</small></label>
+<label class="field wide">画面描述<textarea rows="2">器械区，人物侧身坐在训练凳上，侧窗自然光，半身构图。</textarea></label>
+<div class="row"><label><input type="radio" name="mode" checked>继承默认</label><label><input type="radio" name="mode">单镜指定</label></div>
+<div class="row"><label><input type="checkbox" role="switch" checked>AI 质检</label><label><input type="checkbox" checked>自动重抽</label></div>
+<label class="field wide">姿势参考强度　<output>65%</output><input type="range" value="65" oninput="this.previousElementSibling.value=this.value+'%'"></label></div></section>
+<section id="list"><h2>页签与表格</h2><div class="tabs"><button aria-pressed="true">全部项目</button><button aria-pressed="false">待我处理</button><button aria-pressed="false">已归档</button></div>
+<div class="row" style="margin-bottom:12px"><input type="search" id="q" placeholder="搜索项目名称或角色" aria-label="搜索项目"><select id="phase" aria-label="筛选阶段"><option value="">全部阶段</option></select><button class="plain" id="reset">重置</button></div>
+<table><thead><tr><th>项目 / 角色</th><th>当前阶段</th><th>进度与待办</th><th>操作</th></tr></thead><tbody></tbody></table>
+<div class="pager"><small id="count"></small><button id="prev">上一页</button><div class="row" id="pages"></div><button id="next">下一页</button></div></section>
+<section id="media"><h2>图片与素材</h2><div class="spread" style="margin-bottom:16px"><p>点击图片放大，勾选候选场景。</p><strong id="selected"></strong></div><div class="cards"></div><hr>
+<div class="spread"><label class="field">本地图片预览<input type="file" accept="image/*" id="file"></label><small>仅在本页读取，不上传</small></div><img id="local" hidden alt="本地图片" style="max-width:100%;max-height:320px;margin-top:12px"></section>
+<section id="queue"><h2>进度与队列</h2><div class="spread"><strong>JOB-003　角色 03</strong><span class="tag green" id="state">生产中</span></div><progress max="60" value="42" aria-label="回收进度"></progress><div class="spread"><p id="done">已回收 42 / 60 张 · 70%</p><button class="link" id="simulate">模拟完成</button></div><hr>
+<details><summary style="cursor:pointer">查看执行记录</summary><p>14:02　已确认生产计划</p><p>14:05　已分配执行环境</p><p>14:28　首批结果回传</p></details></section>
+<section id="overlays"><h2>弹窗与抽屉</h2><div class="row"><button class="primary" onclick="newProject()">新建项目</button><button onclick="review()">分镜审核</button><button onclick="drawer()">规则抽屉</button><button class="danger" onclick="dropShot()">二次确认</button><button class="plain" onclick="toast('示例配置已保存')">消息提示</button></div><hr><div class="spread"><strong>分镜 025 · 镜墙区</strong><span class="tag" id="decision">待复审</span></div><p id="comment">此处显示本页的模拟审核结果。</p></section>
+<section id="feedback"><h2>反馈与异常</h2><div class="stack"><div class="callout blue">提示　当前使用项目默认规则。</div><div class="callout green">已完成　30 镜提示词已生成。</div><div class="callout orange">需确认　场景图已替换，2 镜需要重新审核。</div><div class="callout red">执行失败　工作流缺少角色参考图，请补充后重试。</div></div><hr>
+<div class="grid"><div class="empty"><strong>暂无场景</strong><p>从本期素材中挑选参考图。</p><button onclick="location.hash='media'">选择素材</button></div><div class="empty" id="load"><strong>读取失败</strong><p>暂时无法获取作业记录。</p><button onclick="reloadDemo()">重新加载</button></div></div></section>
+</main></div>
+<dialog aria-labelledby="dialogTitle"></dialog><div role="status" id="toast" hidden></div>
+<script>
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s))
+const sections=all('section')
+sections.forEach((s,i)=>{const name=s.querySelector('h2').textContent, n='0'+(i+1);$('aside').insertAdjacentHTML('beforeend','<a href="#'+s.id+'"><b>'+n+'</b>'+name+'</a>');s.querySelector('h2').insertAdjacentHTML('afterbegin','<i class="num">'+n+'</i>')})
+function active(){let i=sections.filter(s=>s.getBoundingClientRect().top<150).length-1;if(innerHeight+scrollY>=document.body.scrollHeight-2)i=sections.length-1;all('aside a').forEach((a,j)=>a.classList.toggle('active',j===Math.max(i,0)))}
+addEventListener('scroll',active);active()
+function group(sel,cb){const items=all(sel+' button');items.forEach((b,i)=>b.onclick=()=>{items.forEach((v,j)=>v.setAttribute('aria-pressed',i===j));cb(i)})}
+let timer
+function toast(m){clearTimeout(timer);$('#toast').textContent=m;$('#toast').hidden=false;timer=setTimeout(()=>$('#toast').hidden=true,2600)}
+for(const [name,hex] of [['导航紫','#422681'],['操作紫','#5832AE'],['执行紫','#312052'],['荧光绿','#B5FF52'],['正文','#222536'],['底色','#F4F5F8'],['面板','#FFFFFF']]){
+const b=document.createElement('button');b.innerHTML='<i style="background:'+hex+'"></i>'+name+'<small>'+hex+'</small>';b.title='复制色值';b.onclick=async()=>{try{await navigator.clipboard.writeText(hex);toast('已复制 '+hex)}catch{toast(name+' '+hex)}};$('.palette').append(b)}
+const dlg=$('dialog')
+function modal(title,body,actions={},cls=''){
+dlg.className=cls;dlg.innerHTML='<h2 id="dialogTitle"></h2>'+body+'<div class="row"></div>';$('#dialogTitle').textContent=title
+for(const [label,choice] of Object.entries({'关闭':['plain',()=>dlg.close()],...actions})){const b=document.createElement('button');b.textContent=label;b.className=choice[0];b.onclick=choice[1];dlg.lastElementChild.append(b)}
+if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+function finish(msg){dlg.close();toast(msg)}
+const data=[['健身房的午后','03','分镜审稿','6 镜待审','审稿',''],['雨天咖啡馆','02','场景制作','8 张候选','选图','blue'],['旧城漫步','01','生产中','42 / 60 张','队列','green'],['海边晨跑','05','待提交','试跑 5 镜','核对','orange'],['窗边肖像','05','已归档','26 张成片','详情','neutral'],['雪夜街景','06','已归档','32 张成片','详情','neutral']]
+const phase=$('#phase'),q=$('#q')
+for(const v of new Set(data.map(d=>d[2])))phase.add(new Option(v,v))
+let tab=0,page=1
+function render(){
+const rows=data.filter(d=>(!tab||(tab===1?['审稿','选图','核对','设置'].includes(d[4]):d[2]==='已归档'))&&(!phase.value||phase.value===d[2])&&(d[0]+' 角色 '+d[1]).includes(q.value.trim()))
+const total=Math.ceil(rows.length/3)
+$('tbody').replaceChildren()
+for(const d of rows.slice((page-1)*3,page*3)){
+const r=$('tbody').insertRow();const c=r.insertCell();c.textContent=d[0];const sub=document.createElement('small');sub.textContent=d[1]?'角色 '+d[1]:'待选角';c.append(sub)
+r.insertCell().innerHTML='<span class="tag '+d[5]+'">'+d[2]+'</span>';r.insertCell().textContent=d[3]
+const b=document.createElement('button');b.textContent=d[4];b.onclick=({'审稿':review,'选图':()=>location.hash='media','队列':()=>location.hash='queue','核对':preview,'设置':drawer})[d[4]]||(()=>modal(d[0],'<p>'+d[3]+' · 已归档</p>'));r.insertCell().append(b)}
+$('#pages').replaceChildren()
+for(let n=1;n<=total;n++){const b=document.createElement('button');b.textContent=n;if(page===n)b.setAttribute('aria-current','page');b.onclick=()=>{page=n;render()};$('#pages').append(b)}
+$('#count').textContent=total?'共 '+rows.length+' 项':'没有匹配项目';$('#prev').disabled=page===1;$('#next').disabled=page>=total}
+function filter(){page=1;render()}
+group('.tabs',i=>{tab=i;filter()});q.oninput=phase.onchange=filter;$('#reset').onclick=()=>{q.value=phase.value='';$('.tabs button').click()};$('#prev').onclick=()=>{page--;render()};$('#next').onclick=()=>{page++;render()};render()
+function newProject(){modal('新建项目','<label class="field">本期主题<input id="subject" maxlength="40" placeholder="例如：日落天台" required></label><small>仅添加至本页示例列表。</small>',{'创建':['primary',()=>{const s=$('#subject'),v=s.value.trim();s.setCustomValidity(!v?'请填写主题':data.some(d=>d[0]===v)?'项目名称已存在':'');if(!s.reportValidity())return;data.unshift([v,'','草稿','待配置','设置','neutral']);if(!phase.querySelector('[value="草稿"]'))phase.add(new Option('草稿','草稿'));$('#reset').click();finish('已创建示例项目');location.hash='list'}]});$('#subject').focus()}
+function drawer(){modal('生产规则','<div class="stack"><p>健身房的午后 · 项目设置</p><label class="field">模型路线<select><option>Qwen Image 2.1</option><option>其他路线（示例）</option></select></label><div class="callout blue">当前沿用工作流 A</div><label class="field">首轮种子数量<input type="number" min="1" value="2"></label><label style="display:block"><input type="checkbox" role="switch" checked>AI 自动质检</label></div>',{'预览规则':['primary',()=>finish('示例预览完成，未修改生产配置')]},'drawer');$('dialog select').onchange=e=>$('dialog .callout').textContent=e.target.selectedIndex?'缺少模型专属规则，需配置后重新审稿。':'当前沿用工作流 A'}
+function trial(){modal('确认试跑','<p>健身房的午后 · 角色 03</p><h3>5 镜 × 2 个种子，共 10 张</h3><div class="callout blue">仅演示操作，不启动算力。</div>',{'模拟试跑':['signal',()=>finish('已模拟试跑，未提交实际作业')]})}
+function preview(){modal('生产计划预览','<p>海边晨跑 · 角色 05</p><h3>5 镜 × 4 个种子，共 20 张</h3><div class="callout blue">仅演示交互，不提交真实作业。</div>',{'模拟提交':['signal',()=>finish('已模拟入队，未使用算力')]})}
+function decide(v,reason=''){if(dlg.open)dlg.close();$('#decision').textContent=v;$('#decision').className='tag '+(v==='通过'?'green':v==='废弃'?'red':'orange');$('#comment').textContent=reason||'当前结果仅在本次预览有效。';toast('分镜 025 · '+v)}
+function review(){modal('分镜 025 · 复审',scene(1)+'<p>镜墙区 · 侧身拉伸 · 参考图仅用于构图</p>',{'打回':['caution',revise],'废弃':['danger',dropShot],'通过':['primary',()=>decide('通过')]})}
+function revise(){modal('打回修改','<label class="field">修改意见<textarea rows="3" required placeholder="请写明需要修改的地方"></textarea></label>',{'确认打回':['caution',()=>{let t=$('dialog textarea');t.setCustomValidity(t.value.trim()?'':'请填写修改意见');if(t.reportValidity())decide('待修改',t.value.trim())}]})}
+function retry(){modal('重抽确认','<p>保留分镜 025 的输入，换用 2 个新种子。</p>',{'模拟重抽':['signal',()=>decide('待重抽')]})}
+function dropShot(){modal('废弃分镜 025？','<label class="field">生效范围<select><option>仅角色 03</option><option>所有角色</option></select></label><p>停止所选范围的后续生产，保留历史记录。</p>',{'确认废弃':['danger',()=>decide('废弃',$('dialog select').value)]})}
+</script>
+<script>
+function scene(i){
+const colors=[['#8397a5','#c2d4dc','#e2c8a0'],['#aaa8a4','#e3e6df','#c5b29d'],['#c7a282','#ffe4bd','#ae7957']][i]
+const main=['<path d="M65 137V44H146V137M42 67H172M50 49V85M59 53V81M155 49V85M164 53V81M81 143V112H145V143M188 131V92H278V133" fill="none" stroke="#23313e" stroke-width="6"/><path d="M78 110H149M186 92H282" stroke="#434e59" stroke-width="10"/>','<path fill="#bfd3d2" d="M22 22H294V117H22Z"/><path d="M22 85H294M87 21V117M157 21V117M231 21V117" stroke="#567374" stroke-width="3"/><path d="M28 108 77 22H55L24 73M158 106 213 22H198L158 84" fill="#e4f1ec"/><path d="M66 131H154L124 158H19M202 131H268L302 158H213" fill="#516e7b"/>','<rect x="43" y="80" width="147" height="56" rx="11" fill="#58716b"/><rect x="37" y="108" width="158" height="30" rx="8" fill="#304f50"/><path d="M237 129V50L210 27M237 91L271 38" stroke="#38574b" stroke-width="5"/><path fill="#783c2a" d="M217 108H257L252 143H222Z"/><path d="M151 128V159M194 128V159" stroke="#472f25" stroke-width="5"/><ellipse cx="172" cy="129" rx="48" ry="10" fill="#f1d7ae"/>'][i]
+return '<svg viewBox="0 0 320 180" role="img" aria-label="场景示意图" style="display:block;width:100%"><rect width="320" height="180" fill="'+colors[0]+'"/><path fill="'+colors[1]+'" d="M15 18H304V119H15Z"/><path fill="'+colors[2]+'" d="M0 118H320V180H0Z"/><path d="M82 18V119L12 180M161 18V180M240 18V119L310 180M15 68H304M0 149H320" stroke="#273338" opacity=".24" stroke-width="3" fill="none"/><path d="M0 180 100 118H183L95 180M207 180 255 118H281L261 180" fill="#fff" opacity=".28"/>'+main+'</svg>'}
+function selection(){$('#selected').textContent='已选 '+all('.pic input:checked').length+' / 3'}
+;['器械区','镜墙区','休息区'].forEach((v,i)=>{const box=document.createElement('div');box.className='pic';box.innerHTML='<button aria-label="放大'+v+'">'+scene(i)+'</button><label><input type="checkbox" '+(i?'':'checked')+'>'+v+'</label>';box.querySelector('input').onchange=selection;box.querySelector('button').onclick=()=>modal(v,scene(i),{},'big');$('.cards').append(box)});selection()
+$('#file').onchange=e=>{const f=e.target.files[0],pic=$('#local');if(pic.src)URL.revokeObjectURL(pic.src);pic.hidden=!f;if(f)pic.src=URL.createObjectURL(f)}
+$('#simulate').onclick=e=>{const done=$('progress').value===42;$('progress').value=done?60:42;$('#done').textContent=done?'已回收 60 / 60 张 · 100%':'已回收 42 / 60 张 · 70%';$('#state').textContent=done?'已完成':'生产中';e.target.textContent=done?'重置进度':'模拟完成'}
+function reloadDemo(){$('#load').innerHTML='<i class="spin"></i>正在加载作业记录…';setTimeout(()=>$('#load').innerHTML='<strong>读取成功</strong><p>已恢复 1 条记录</p><button onclick="location.hash=\'queue\'">查看队列</button>',1100)}
+</script></html>

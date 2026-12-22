@@ -1,5 +1,7 @@
 # 开发派单 v1
 
+V3 视觉已定版　[主题与组件规范](design/v3/THEME.md) · [查看组件全图](design/v3/components-1280.png) · [执行按钮 A 款](design/v3/buttons.png)。应用端迁移另行实施。
+
 ## V3 设计交接
 
 项目中心与项目详情先读 [产品设计](docs/PRODUCT_V3.md) 和 [原型交接](design/v3/README.md)。本次仅交付设计，未启动开发。以下 U 阶段为既有计划，涉及 V3 页面时沿用接口及兼容约束，按 V3 页面范围重新核对交互。

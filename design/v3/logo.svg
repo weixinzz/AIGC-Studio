@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 64" aria-label="AIGC Studio" role="img"><g transform="translate(14 10) skewX(-14)" fill="#fff">
+<path fill-rule="evenodd" d="M0 44V11L11 0H114L106 10H81L76 15V29L81 34H96V27H85V18H109V44H48V10H42V44H30V31H12V44ZM12 22H30V10H17L12 15ZM60 10V34H65V10Z"/>
+<path fill="#b5ff52" d="M108 18V10H104L112 0H153L145 10H124L119 15V29L124 34H153L145 44H103L108 37Z"/>
+<path fill="#b5ff52" d="M48 0H60L56 10H44Z"/></g><text x="172" y="44" font-family="Arial,sans-serif" font-size="31" fill="white" letter-spacing="-1">Studio</text></svg>

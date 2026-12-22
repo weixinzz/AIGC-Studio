@@ -1,4 +1,8 @@
 # 前端执行规则
+
+## V3 UI 开发必读 · CLI 与子代理
+
+前端任务先读 [主题规范](../design/v3/THEME.md)、[组件页](../design/v3/components.html) 和 [截图验收](../design/v3/README.md)。V3 视觉以这三份材料为准。统一主题层复用 C+ 字标和 A 款执行按钮，禁止复制旧版深绿主题、启用试色开关或按按钮文字推断样式。交付悬停、聚焦、禁用、加载、错误及三种视口截图。设计基准仅由明确指派的设计维护任务更新。旧页面继续按对应版本验证。
 先读上级 AGENTS.md、design/规范.md、design/reference.html 与 design/styles/index.css 引用的四份样式。Vue 入口只全局引入一次 index.css，组件复用基准类名和语义结构。Naive UI 通过统一主题映射，禁止页面单独配色。
 
 - 业务组件禁止内联 style、:style、局部 style 块、!important、任意色值、临时像素修补及复制公共 CSS。确需新增样式时将缺失组件或状态交主审在统一样式层补齐。
