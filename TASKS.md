@@ -1,5 +1,7 @@
 # 开发派单 v1
 
+业务依据　[完整业务流程与操作规范](docs/BUSINESS_WORKFLOW.md)覆盖 12 个阶段、24 个步骤、S0–S8 对照与验收案例。CLI 与子代理按本票对应步骤核对输入、人工决定、回退及交付结果。
+
 V3 视觉已定版　[主题与组件规范](design/v3/THEME.md) · [查看组件全图](design/v3/components-1280.png) · [执行按钮 A 款](design/v3/buttons.png)。应用端迁移另行实施。
 
 ## V3 设计交接
